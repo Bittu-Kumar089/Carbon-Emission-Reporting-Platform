@@ -2,7 +2,7 @@
 
 A Greenhouse Gas (GHG) emissions reporting and analytics platform built around the GHG Protocol (Scope 1, Scope 2, and Scope 3) to track activity data, apply historically valid emission factors, audit manual overrides, and visualize emission intensity, hotspots, and Year-over-Year trends.
 
-> **Status:** Phase 5 complete (React + Recharts enterprise dashboard, submission forms, override modal, and governance views). Building phase by phase.
+> **Status:** Phase 6 complete (full-stack integration verified live across React, Express, Python, and MySQL 8.0). Building phase by phase.
 
 ## Technology Stack
 
@@ -50,6 +50,10 @@ Carbon-Emission-Reporting-Platform/
 
 Full audit log: `data/processed/data_quality_issues.csv` (**136** flagged issues).
 
+### Live Dashboard Preview
+
+![CarbonTrack AI Dashboard](docs/screenshots/dashboard_overview.png)
+
 ### EDA Visualizations
 
 ![Scope 1 by Section](docs/screenshots/eda_scope1_by_section.png)
@@ -65,7 +69,7 @@ Full audit log: `data/processed/data_quality_issues.csv` (**136** flagged issues
 - [x] Phase 3 — Python emission calculation & analytics engine
 - [x] Phase 4 — Node.js / Express.js backend APIs
 - [x] Phase 5 — React.js + Recharts frontend dashboard
-- [ ] Phase 6 — End-to-end integration
+- [x] Phase 6 — End-to-end integration
 - [ ] Phase 7 — Postman testing & calculation verification
 - [ ] Phase 8 — Docker & Docker Compose setup
 - [ ] Phase 9 — Deployment (Vercel frontend + hosted Node backend + hosted MySQL)
