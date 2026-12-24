@@ -2,7 +2,7 @@
 
 A Greenhouse Gas (GHG) emissions reporting and analytics platform built around the GHG Protocol (Scope 1, Scope 2, and Scope 3) to track activity data, apply historically valid emission factors, audit manual overrides, and visualize emission intensity, hotspots, and Year-over-Year trends.
 
-> **Status:** Phase 2 complete (MySQL 8.0 schema, versioned seed data, ER diagram, and system architecture). Building phase by phase.
+> **Status:** Phase 3 complete (unit-validated Python calculation & analytics engine with verified unit tests). Building phase by phase.
 
 ## Technology Stack
 
@@ -62,7 +62,7 @@ Full audit log: `data/processed/data_quality_issues.csv` (**136** flagged issues
 - [x] Phase 0 — Inspect workspace, verify tools, preserve raw dataset, initialize Git
 - [x] Phase 1 — Exploratory Data Analysis & data quality audit (`notebooks/emissions_analysis.ipynb`)
 - [x] Phase 2 — System architecture & MySQL schema (`database/schema.sql`, `docs/`)
-- [ ] Phase 3 — Python emission calculation & analytics engine
+- [x] Phase 3 — Python emission calculation & analytics engine
 - [ ] Phase 4 — Node.js / Express.js backend APIs
 - [ ] Phase 5 — React.js + Recharts frontend dashboard
 - [ ] Phase 6 — End-to-end integration
