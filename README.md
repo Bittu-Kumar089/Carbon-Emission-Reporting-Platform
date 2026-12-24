@@ -2,7 +2,7 @@
 
 A Greenhouse Gas (GHG) emissions reporting and analytics platform built around the GHG Protocol (Scope 1, Scope 2, and Scope 3) to track activity data, apply historically valid emission factors, audit manual overrides, and visualize emission intensity, hotspots, and Year-over-Year trends.
 
-> **Status:** Phase 8 complete (Dockerized MySQL 8 + Node/Python backend + Nginx/React frontend via Docker Compose). Building phase by phase.
+> **Status:** Phase 9 complete (Vercel config, Render Docker blueprint, and deployment guide ready). Ready for Phase 10 final verification.
 
 ## Technology Stack
 
@@ -72,7 +72,7 @@ Full audit log: `data/processed/data_quality_issues.csv` (**136** flagged issues
 - [x] Phase 6 — End-to-end integration
 - [x] Phase 7 — Postman testing & calculation verification
 - [x] Phase 8 — Docker & Docker Compose setup
-- [ ] Phase 9 — Deployment (Vercel frontend + hosted Node backend + hosted MySQL)
+- [x] Phase 9 — Deployment config & guide (Vercel frontend + hosted Node/Python Docker backend + hosted MySQL)
 - [ ] Phase 10 — Final documentation & assignment checklist verification
 
 ## Reproducing Phase 1 (Windows PowerShell)
