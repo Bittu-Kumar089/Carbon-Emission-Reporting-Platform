@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+frontend/dist/
+frontend/build/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs and temp files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Python / coverage / test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Docker volume data
+mysql_data/
