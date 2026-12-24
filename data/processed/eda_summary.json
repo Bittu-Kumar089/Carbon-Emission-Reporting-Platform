@@ -1,0 +1,160 @@
+{
+  "raw_workbook": "data/raw/company_emissions_raw.xlsx",
+  "assumed_year_for_scope1_and_2": 2024,
+  "scope1": {
+    "rows": 123,
+    "columns": 12,
+    "quarters_present": [
+      "Q1",
+      "Q2"
+    ],
+    "sections": 8,
+    "materials": 63,
+    "missing_values": {},
+    "duplicate_rows_excl_source_row": 0,
+    "unit_match_counts": {
+      "unit_mismatch": 81,
+      "exact_match": 34,
+      "scale_mismatch_1000x": 8
+    },
+    "non_combustion_material_rows": 20,
+    "formula_audit": {
+      "formula_rows": 123,
+      "static_rows": 0
+    },
+    "cached_values_present": 123,
+    "max_abs_formula_diff": 0.0,
+    "raw_sum_recalculated_tco2": 1680373496.54,
+    "exact_unit_match_sum_tco2": 123276953.52,
+    "by_quarter_tco2": {
+      "Q1": 849418158.57,
+      "Q2": 830955337.98
+    },
+    "top_5_sections_tco2": {
+      "SMS": 795540270.57,
+      "FAD": 336180089.82,
+      "DRI": 297527205.11,
+      "Pellet Plant": 239106138.89,
+      "Rolling Mill": 4585167.59
+    },
+    "top_5_materials_tco2": {
+      "Argon": 247421662.46,
+      "Natural Gas": 230300095.73,
+      "Process Gas Mix": 221586769.89,
+      "Oxygen": 211439446.97,
+      "Methane": 189539821.62
+    }
+  },
+  "scope2": {
+    "rows": 18,
+    "columns": 18,
+    "quarters_present": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ],
+    "sections": 6,
+    "missing_values": {
+      "Notes": 3
+    },
+    "duplicate_rows_excl_source_row": 0,
+    "unit_match_counts": {
+      "ef_unit_label_1000x_error": 15,
+      "unit_ok_or_verify": 3
+    },
+    "formula_audit": {
+      "formula_rows": 18,
+      "static_rows": 0
+    },
+    "cached_values_present": 18,
+    "raw_sum_recalculated_tco2": 17709659.5,
+    "unit_adjusted_sum_tco2": 26700.66,
+    "by_quarter_raw_tco2": {
+      "Q1": 5902859.5,
+      "Q2": 5977320.0,
+      "Q3": 5829480.0
+    },
+    "by_quarter_adjusted_tco2": {
+      "Q1": 8899.86,
+      "Q2": 8874.42,
+      "Q3": 8926.38
+    },
+    "solar_row_share_of_raw_pct": 98.62
+  },
+  "scope3": {
+    "rows": 120,
+    "columns": 15,
+    "months_present": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12"
+    ],
+    "categories": 12,
+    "missing_values": {
+      "Transportation Mode": 106,
+      "Vendor Involved": 83
+    },
+    "direction_match_counts": {
+      "matches_ghg_protocol": 94,
+      "direction_mismatch": 26
+    },
+    "small_ef_display_rounded_rows": 42,
+    "formula_audit": {
+      "formula_rows": 120,
+      "static_rows": 0
+    },
+    "cached_values_present": 120,
+    "raw_sum_recalculated_tco2": 6498666.61,
+    "monthly_totals_tco2": {
+      "2024-01": 263184.43,
+      "2024-02": 395956.2,
+      "2024-03": 742014.37,
+      "2024-04": 513944.13,
+      "2024-05": 386533.0,
+      "2024-06": 423901.46,
+      "2024-07": 669703.4,
+      "2024-08": 703496.25,
+      "2024-09": 712079.9,
+      "2024-10": 764504.11,
+      "2024-11": 420299.75,
+      "2024-12": 503049.61
+    },
+    "top_5_categories_tco2": {
+      "Purchased Goods and Services": 2331242.97,
+      "Use of Sold Products": 1807908.4,
+      "Processing of Sold Products": 1153933.93,
+      "Downstream Investments": 822793.87,
+      "Fuel- and Energy-Related Activities": 161584.15
+    }
+  },
+  "quality_issue_counts": {
+    "total": 136,
+    "by_severity": {
+      "high": 94,
+      "medium": 25,
+      "critical": 15,
+      "low": 2
+    },
+    "by_sheet": {
+      "Scope 1": 112,
+      "Scope 2": 20,
+      "Scope 3": 4
+    }
+  },
+  "generated_charts": [
+    "eda_scope1_by_section.png",
+    "eda_scope1_unit_audit.png",
+    "eda_scope2_quarterly_comparison.png",
+    "eda_scope3_monthly_trend.png",
+    "eda_scope3_top_categories.png"
+  ]
+}

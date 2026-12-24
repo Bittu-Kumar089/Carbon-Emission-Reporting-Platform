@@ -1,0 +1,137 @@
+sheet,source_row,issue_type,severity,detail,recommended_action
+Scope 1,3,unit_mismatch,high,Iron Scrap (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,3,domain_plausibility_non_fuel,medium,"Iron Scrap (Pellet Plant, Q1) has combustion-style EF (2.849 tCO2/KL).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,4,unit_mismatch,high,Petroleum Coke (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,5,unit_mismatch,high,Bituminous Coal (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,8,unit_mismatch,high,Natural Gas (Q1): material unit 'kNm3' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,9,unit_mismatch,high,Fuel Oil (Q1): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,10,unit_mismatch,high,Diesel (Q1): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,13,domain_plausibility_non_fuel,medium,"Low Carbon Steel (DRI, Q1) has combustion-style EF (1.486 tCO2/t).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,14,unit_mismatch,high,Ferrochrome (Q1): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,15,unit_mismatch,high,Ferro Manganese (Q1): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,16,unit_mismatch,high,Ferro Silicon (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,17,unit_mismatch,high,Silico Manganese (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,18,unit_mismatch,high,Coke Oven Gas (Q1): material unit 'kNm3' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,19,unit_scale_mismatch_1000x,high,Blast Furnace Gas (Q1): quantity in kNm3 but EF unit is 'tCO2/Nm3' without x1000 conversion.,Confirm whether gas volume is kNm3 or Nm3 and whether EF is per Nm3 or per kNm3.
+Scope 1,20,unit_mismatch,high,BOF Gas (Q1): material unit 'kNm3' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,21,unit_mismatch,high,Coal Tar (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,23,unit_mismatch,high,EAF Electrodes (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,24,unit_mismatch,high,Dolomite (Q1): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,25,unit_mismatch,high,Crude Dolomite (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,27,unit_mismatch,high,Lubricating Oil (Q1): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,28,unit_mismatch,high,Hydraulic Oil (Q1): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,30,unit_mismatch,high,Ethylene (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,31,unit_scale_mismatch_1000x,high,Methane (Q1): quantity in kNm3 but EF unit is 'tCO2/Nm3' without x1000 conversion.,Confirm whether gas volume is kNm3 or Nm3 and whether EF is per Nm3 or per kNm3.
+Scope 1,32,unit_mismatch,high,Acetylene (Q1): material unit 'kNm3' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,33,unit_scale_mismatch_1000x,high,Oxygen (Q1): quantity in kNm3 but EF unit is 'tCO2/Nm3' without x1000 conversion.,Confirm whether gas volume is kNm3 or Nm3 and whether EF is per Nm3 or per kNm3.
+Scope 1,33,domain_plausibility_non_fuel,medium,"Oxygen (SMS, Q1) has combustion-style EF (2.822 tCO2/Nm3).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,34,unit_scale_mismatch_1000x,high,Argon (Q1): quantity in kNm3 but EF unit is 'tCO2/Nm3' without x1000 conversion.,Confirm whether gas volume is kNm3 or Nm3 and whether EF is per Nm3 or per kNm3.
+Scope 1,34,domain_plausibility_non_fuel,medium,"Argon (SMS, Q1) has combustion-style EF (2.465 tCO2/Nm3).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,35,unit_mismatch,high,Nitrogen (Q1): material unit 'kNm3' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,35,domain_plausibility_non_fuel,medium,"Nitrogen (SMS, Q1) has combustion-style EF (0.354 tCO2/KL).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,36,unit_mismatch,high,Ammonia (Q1): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,37,unit_mismatch,high,Propane (Q1): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,39,unit_mismatch,high,Charcoal (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,40,unit_mismatch,high,Plastic Waste Fuel (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,41,unit_mismatch,high,Wood Chips (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,42,unit_mismatch,high,Firewood (Q1): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,43,unit_mismatch,high,Carbon Black (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,44,unit_mismatch,high,Steel Scrap (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,44,domain_plausibility_non_fuel,medium,"Steel Scrap (Rolling Mill, Q1) has combustion-style EF (2.969 tCO2/KL).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,46,unit_mismatch,high,Spent Solvents (Q1): material unit 'KL' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,47,unit_mismatch,high,Waste Lubricants (Q1): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,49,unit_mismatch,high,Mineral Turpentine Oil (Q1): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,50,unit_mismatch,high,Glycerine (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,51,unit_mismatch,high,Process Gas Mix (Q1): material unit 'Nm3' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,53,domain_plausibility_non_fuel,medium,"Sponge Iron (FAD, Q1) has combustion-style EF (3.414 tCO2/t).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,54,unit_mismatch,high,Mill Scale (Q1): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,54,domain_plausibility_non_fuel,medium,"Mill Scale (FAD, Q1) has combustion-style EF (2.996 tCO2/Nm3).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,55,domain_plausibility_non_fuel,medium,"Hot Metal (Power Plant, Q1) has combustion-style EF (0.045 tCO2/t).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,56,unit_mismatch,high,Refractory Waste (Q1): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,56,domain_plausibility_non_fuel,medium,"Refractory Waste (Power Plant, Q1) has combustion-style EF (1.262 tCO2/Nm3).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,58,unit_mismatch,high,Waste Tyres (Q1): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,59,unit_mismatch,high,Used Oils (Q1): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,60,unit_mismatch,high,Coolant Fluids (Q1): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,62,unit_mismatch,high,Non-condensable Gases (Q1): material unit 'Nm3' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,63,unit_mismatch,high,Combustible Residue (Q1): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,64,unit_mismatch,high,Industrial Grease (Q1): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,66,unit_mismatch,high,Iron Scrap (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,66,domain_plausibility_non_fuel,medium,"Iron Scrap (Pellet Plant, Q2) has combustion-style EF (2.849 tCO2/KL).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,67,unit_mismatch,high,Petroleum Coke (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,68,unit_mismatch,high,Bituminous Coal (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,71,unit_mismatch,high,Natural Gas (Q2): material unit 'kNm3' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,72,unit_mismatch,high,Fuel Oil (Q2): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,73,unit_mismatch,high,Diesel (Q2): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,76,domain_plausibility_non_fuel,medium,"Low Carbon Steel (DRI, Q2) has combustion-style EF (1.486 tCO2/t).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,77,unit_mismatch,high,Ferrochrome (Q2): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,78,unit_mismatch,high,Ferro Manganese (Q2): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,79,unit_mismatch,high,Ferro Silicon (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,80,unit_mismatch,high,Silico Manganese (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,81,unit_mismatch,high,Coke Oven Gas (Q2): material unit 'kNm3' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,82,unit_scale_mismatch_1000x,high,Blast Furnace Gas (Q2): quantity in kNm3 but EF unit is 'tCO2/Nm3' without x1000 conversion.,Confirm whether gas volume is kNm3 or Nm3 and whether EF is per Nm3 or per kNm3.
+Scope 1,83,unit_mismatch,high,BOF Gas (Q2): material unit 'kNm3' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,84,unit_mismatch,high,Coal Tar (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,86,unit_mismatch,high,EAF Electrodes (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,87,unit_mismatch,high,Dolomite (Q2): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,88,unit_mismatch,high,Crude Dolomite (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,90,unit_mismatch,high,Lubricating Oil (Q2): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,91,unit_mismatch,high,Hydraulic Oil (Q2): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,93,unit_mismatch,high,Ethylene (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,94,unit_scale_mismatch_1000x,high,Methane (Q2): quantity in kNm3 but EF unit is 'tCO2/Nm3' without x1000 conversion.,Confirm whether gas volume is kNm3 or Nm3 and whether EF is per Nm3 or per kNm3.
+Scope 1,95,unit_mismatch,high,Acetylene (Q2): material unit 'kNm3' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,96,unit_scale_mismatch_1000x,high,Oxygen (Q2): quantity in kNm3 but EF unit is 'tCO2/Nm3' without x1000 conversion.,Confirm whether gas volume is kNm3 or Nm3 and whether EF is per Nm3 or per kNm3.
+Scope 1,96,domain_plausibility_non_fuel,medium,"Oxygen (SMS, Q2) has combustion-style EF (2.822 tCO2/Nm3).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,97,unit_scale_mismatch_1000x,high,Argon (Q2): quantity in kNm3 but EF unit is 'tCO2/Nm3' without x1000 conversion.,Confirm whether gas volume is kNm3 or Nm3 and whether EF is per Nm3 or per kNm3.
+Scope 1,97,domain_plausibility_non_fuel,medium,"Argon (SMS, Q2) has combustion-style EF (2.465 tCO2/Nm3).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,98,unit_mismatch,high,Nitrogen (Q2): material unit 'kNm3' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,98,domain_plausibility_non_fuel,medium,"Nitrogen (SMS, Q2) has combustion-style EF (0.354 tCO2/KL).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,99,unit_mismatch,high,Ammonia (Q2): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,100,unit_mismatch,high,Propane (Q2): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,102,unit_mismatch,high,Charcoal (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,103,unit_mismatch,high,Plastic Waste Fuel (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,104,unit_mismatch,high,Wood Chips (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,105,unit_mismatch,high,Firewood (Q2): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,106,unit_mismatch,high,Carbon Black (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,107,unit_mismatch,high,Steel Scrap (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,107,domain_plausibility_non_fuel,medium,"Steel Scrap (Rolling Mill, Q2) has combustion-style EF (2.969 tCO2/KL).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,109,unit_mismatch,high,Spent Solvents (Q2): material unit 'KL' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,110,unit_mismatch,high,Waste Lubricants (Q2): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,112,unit_mismatch,high,Mineral Turpentine Oil (Q2): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,113,unit_mismatch,high,Glycerine (Q2): material unit 'tonnes' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,114,unit_mismatch,high,Process Gas Mix (Q2): material unit 'Nm3' vs EF unit 'tCO2/KL',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,116,domain_plausibility_non_fuel,medium,"Sponge Iron (FAD, Q2) has combustion-style EF (3.414 tCO2/t).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,117,unit_mismatch,high,Mill Scale (Q2): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,117,domain_plausibility_non_fuel,medium,"Mill Scale (FAD, Q2) has combustion-style EF (2.996 tCO2/Nm3).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,118,domain_plausibility_non_fuel,medium,"Hot Metal (Power Plant, Q2) has combustion-style EF (0.045 tCO2/t).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,119,unit_mismatch,high,Refractory Waste (Q2): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,119,domain_plausibility_non_fuel,medium,"Refractory Waste (Power Plant, Q2) has combustion-style EF (1.262 tCO2/Nm3).",Confirm whether material belongs in Scope 1 combustion or is synthetic/process material.
+Scope 1,121,unit_mismatch,high,Waste Tyres (Q2): material unit 'tonnes' vs EF unit 'tCO2/Nm3',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,122,unit_mismatch,high,Used Oils (Q2): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,123,unit_mismatch,high,Coolant Fluids (Q2): material unit 'KL' vs EF unit 'tCO2/t',Verify unit basis with plant engineer and assign matching IPCC factor.
+Scope 1,1,missing_reporting_year,high,Column 'Year/Timeline' only contains 'Q1' and 'Q2' with no calendar year.,Confirm year with data owner; assumed 2024 in processed copy to align with Scope 3.
+Scope 1,1,misleading_column_header,low,Column E is named 'Q1 Quantity' even for rows 65-124 where Year/Timeline is 'Q2'.,Rename to 'quantity' in normalized schema while preserving raw header documentation.
+Scope 1,0,missing_quarters,medium,Only Q1 and Q2 are present; Q3 and Q4 are missing from Scope 1.,Obtain Q3/Q4 data or clearly flag illustrative demo records when filling charts.
+Scope 2,2,unit_scale_mismatch_1000x,critical,"EAF (Q1): 60000 kWh * EF 0.8 labeled tCO2/unit gives 48000 tCO2, but col Q intensity is 800 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,3,unit_scale_mismatch_1000x,critical,"Rolling Mill (Q1): 25000 kWh * EF 0.8 labeled tCO2/unit gives 20000 tCO2, but col Q intensity is 800 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,4,unit_scale_mismatch_1000x,critical,"Pellet Plant (Q1): 10000 kWh * EF 0.6 labeled tCO2/unit gives 6000 tCO2, but col Q intensity is 600 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,6,unit_scale_mismatch_1000x,critical,"Admin Buildings (Q1): 5000 kWh * EF 0.85 labeled tCO2/unit gives 4250 tCO2, but col Q intensity is 850 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,7,unit_scale_mismatch_1000x,critical,"Power Plant (Q1): 8199450 kWh * EF 0.71 labeled tCO2/unit gives 5821610 tCO2, but col Q intensity is 710 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,7,domain_plausibility_solar_ef,high,Power Plant (Q1): Supplier listed as 'Solar' yet EF=0.71 and Renewable Share=5.0%.,Verify whether this power is grid-purchased or genuine solar PPA/captive solar.
+Scope 2,8,unit_scale_mismatch_1000x,critical,"EAF (Q2): 62000 kWh * EF 0.8 labeled tCO2/unit gives 49600 tCO2, but col Q intensity is 800 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,9,unit_scale_mismatch_1000x,critical,"Rolling Mill (Q2): 26000 kWh * EF 0.8 labeled tCO2/unit gives 20800 tCO2, but col Q intensity is 800 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,10,unit_scale_mismatch_1000x,critical,"Pellet Plant (Q2): 11000 kWh * EF 0.6 labeled tCO2/unit gives 6600 tCO2, but col Q intensity is 600 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,12,unit_scale_mismatch_1000x,critical,"Admin Buildings (Q2): 5200 kWh * EF 0.85 labeled tCO2/unit gives 4420 tCO2, but col Q intensity is 850 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,13,unit_scale_mismatch_1000x,critical,"Power Plant (Q2): 8300000 kWh * EF 0.71 labeled tCO2/unit gives 5893000 tCO2, but col Q intensity is 710 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,13,domain_plausibility_solar_ef,high,Power Plant (Q2): Supplier listed as 'Solar' yet EF=0.71 and Renewable Share=6.0%.,Verify whether this power is grid-purchased or genuine solar PPA/captive solar.
+Scope 2,14,unit_scale_mismatch_1000x,critical,"EAF (Q3): 58000 kWh * EF 0.8 labeled tCO2/unit gives 46400 tCO2, but col Q intensity is 800 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,15,unit_scale_mismatch_1000x,critical,"Rolling Mill (Q3): 24000 kWh * EF 0.8 labeled tCO2/unit gives 19200 tCO2, but col Q intensity is 800 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,16,unit_scale_mismatch_1000x,critical,"Pellet Plant (Q3): 9500 kWh * EF 0.6 labeled tCO2/unit gives 5700 tCO2, but col Q intensity is 600 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,18,unit_scale_mismatch_1000x,critical,"Admin Buildings (Q3): 4800 kWh * EF 0.85 labeled tCO2/unit gives 4080 tCO2, but col Q intensity is 850 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,19,unit_scale_mismatch_1000x,critical,"Power Plant (Q3): 8100000 kWh * EF 0.71 labeled tCO2/unit gives 5751000 tCO2, but col Q intensity is 710 (= EF*1000). True unit is likely kgCO2/kWh.",Confirm EF unit with CEA India 2023 reference (~0.71-0.82 kgCO2/kWh = tCO2/MWh).
+Scope 2,19,domain_plausibility_solar_ef,high,Power Plant (Q3): Supplier listed as 'Solar' yet EF=0.71 and Renewable Share=4.0%.,Verify whether this power is grid-purchased or genuine solar PPA/captive solar.
+Scope 2,0,missing_quarters,medium,"Only Q1, Q2, and Q3 are present; Q4 is missing from Scope 2.",Obtain Q4 utility bills or flag illustrative demo records separately.
+Scope 2,1,missing_reporting_year,high,Quarter column has 'Q1'..'Q3' with no calendar year.,Confirm year with data owner; assumed 2024 in processed copy to align with Scope 3.
+Scope 3,0,upstream_downstream_label_mismatch,medium,'Business Travel' (9 rows) labeled 'Downstream' but GHG Protocol classifies it as 'Upstream'.,Map categories using GHG Protocol Scope 3 standard definitions in reporting layer.
+Scope 3,0,upstream_downstream_label_mismatch,medium,'Capital Goods' (9 rows) labeled 'Downstream' but GHG Protocol classifies it as 'Upstream'.,Map categories using GHG Protocol Scope 3 standard definitions in reporting layer.
+Scope 3,0,upstream_downstream_label_mismatch,medium,'Fuel- and Energy-Related Activities' (8 rows) labeled 'Downstream' but GHG Protocol classifies it as 'Upstream'.,Map categories using GHG Protocol Scope 3 standard definitions in reporting layer.
+Scope 3,0,display_precision_truncation,low,42 rows have emission factors < 0.005 formatted as '0.00' in Excel (underlying float values are preserved).,"Store emission factors with DECIMAL(14, 8) in MySQL so precision is never lost."
