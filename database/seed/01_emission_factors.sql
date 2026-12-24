@@ -12,9 +12,7 @@ INSERT INTO emission_factors (
   co2e_factor, factor_version, valid_from, valid_to,
   source_name, data_source, is_active, notes
 ) VALUES
--- ---------------------------------------------------------------------------
--- SCOPE 1 — Versioned Standard Fuel Factors (tCO2e per unit shown)
--- ---------------------------------------------------------------------------
+-- Scope 1 factors (tCO2e or kgCO2e per unit)
 -- Diesel (KL): 2022-2023 expired v1, 2024+ active v2
 ('Scope 1', 'Stationary Combustion', 'Diesel', 'KL', 'tCO2e/KL', 2.68000000, 1, '2022-01-01', '2023-12-31', 'IPCC 2006 / Illustrative 2022-2023 Version', 'demo_illustrative', 0, 'Expired historical factor retained to demonstrate date-based lookup.'),
 ('Scope 1', 'Stationary Combustion', 'Diesel', 'KL', 'tCO2e/KL', 2.69500000, 2, '2024-01-01', NULL, 'IPCC 2006 / Standard Reference (updated 2024)', 'reference_standard', 1, 'Active factor for Diesel combustion in kiloliters (KL).'),
@@ -49,9 +47,7 @@ INSERT INTO emission_factors (
 
 ('Scope 1', 'Stationary Combustion', 'Kerosene', 'KL', 'tCO2e/KL', 2.52000000, 1, '2022-01-01', NULL, 'IPCC 2006 / Standard Reference', 'reference_standard', 1, 'Active factor for Kerosene (KL).'),
 
--- ---------------------------------------------------------------------------
--- SCOPE 2 — Versioned Grid & Steam Factors (explicitly kgCO2e/kWh, NOT tCO2/kWh)
--- ---------------------------------------------------------------------------
+-- Scope 2 factors (grid electricity stored in kgCO2e/kWh, not tCO2/kWh)
 ('Scope 2', 'Purchased Electricity', 'Grid Electricity', 'kWh', 'kgCO2e/kWh', 0.82000000, 1, '2022-01-01', '2022-12-31', 'CEA India CO2 Baseline (Illustrative 2022 v1)', 'demo_illustrative', 0, 'Expired 2022 grid intensity factor (0.82 kgCO2e/kWh = 0.82 tCO2e/MWh).'),
 ('Scope 2', 'Purchased Electricity', 'Grid Electricity', 'kWh', 'kgCO2e/kWh', 0.79000000, 2, '2023-01-01', '2023-12-31', 'CEA India CO2 Baseline (Illustrative 2023 v2)', 'demo_illustrative', 0, 'Expired 2023 grid intensity factor (0.79 kgCO2e/kWh).'),
 ('Scope 2', 'Purchased Electricity', 'Grid Electricity', 'kWh', 'kgCO2e/kWh', 0.71600000, 3, '2024-01-01', NULL, 'CEA India CO2 Baseline (v20 Reference)', 'reference_standard', 1, 'Active grid electricity factor in kgCO2e/kWh (prevents 1000x unit error).'),
@@ -63,9 +59,7 @@ INSERT INTO emission_factors (
 
 ('Scope 2', 'Imported Steam', 'Imported Steam', 'GJ', 'tCO2e/GJ', 0.20000000, 1, '2023-01-01', NULL, 'Company Workbook Scope 2 (GJ steam)', 'company_raw', 1, 'Matches Scope 2 workbook rows for Utilities imported steam (verify with supplier).'),
 
--- ---------------------------------------------------------------------------
--- SCOPE 3 — Reference Factors preserving high precision (DECIMAL(16,8))
--- ---------------------------------------------------------------------------
+-- Scope 3 factors (8 decimal places so small factors are not rounded to 0.00)
 ('Scope 3', 'Purchased Goods and Services', 'Iron Ore', 'tonnes', 'tCO2e/t', 0.12000000, 1, '2024-01-01', NULL, 'GHG Protocol Scope 3 Eval Tool (Company Workbook)', 'company_raw', 1, 'Exact factor from Scope 3 sheet.'),
 ('Scope 3', 'Purchased Goods and Services', 'DRI (from supplier)', 'tonnes', 'tCO2e/t', 0.25000000, 1, '2024-01-01', NULL, 'GHG Protocol Scope 3 Eval Tool (Company Workbook)', 'company_raw', 1, 'Exact factor from Scope 3 sheet.'),
 ('Scope 3', 'Business Travel', 'Air Travel', 'km', 'tCO2e/km', 0.00018000, 1, '2024-01-01', NULL, 'GHG Protocol Scope 3 Eval Tool (Company Workbook)', 'company_raw', 1, 'Stored with 8 decimals; Excel displayed 0.00 due to formatting.'),

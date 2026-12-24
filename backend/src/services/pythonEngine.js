@@ -1,10 +1,7 @@
 const { spawn } = require("child_process");
 const config = require("../config/env");
 
-/**
- * Execute an action on python-analytics/calculations/engine.py via stdin/stdout JSON.
- * Keeps emission math and Pandas/NumPy aggregations centralized in Python.
- */
+// Runs engine.py over stdin/stdout JSON so all emission math stays in Python.
 function runPythonEngine(payload) {
   return new Promise((resolve, reject) => {
     const proc = spawn(config.pythonBin, [config.pythonEnginePath], {

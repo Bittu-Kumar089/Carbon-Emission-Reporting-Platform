@@ -154,7 +154,7 @@ export default function SubmitDataPage({ onDataChanged }) {
         <div>
           <h2>Submit Emission &amp; Business Metric Data</h2>
           <p className="muted">
-            Historical emission factors are resolved automatically based on the exact activity date entered.
+            Emission factors are matched automatically by activity date.
           </p>
         </div>
       </div>
@@ -163,7 +163,7 @@ export default function SubmitDataPage({ onDataChanged }) {
         <section className="panel">
           <div className="panel-head">
             <h3>New Scope 1 / Scope 2 Emission Record</h3>
-            <span className="badge">Auto Historical Factor Lookup</span>
+            <span className="badge">Date-Based Factor Lookup</span>
           </div>
 
           <form onSubmit={submitEmission} className="form-grid">
@@ -288,7 +288,7 @@ export default function SubmitDataPage({ onDataChanged }) {
         <section className="panel">
           <div className="panel-head">
             <h3>Submit Business Metric</h3>
-            <span className="badge">Emission Intensity Denominator</span>
+            <span className="badge">Intensity Metric</span>
           </div>
 
           <form onSubmit={submitMetric} className="form-grid">

@@ -1,6 +1,6 @@
 FROM node:20-slim
 
-# Install Python 3 + minimal analytics dependencies (no Jupyter/GUI bloat in runtime image)
+# Only install pandas/numpy in the API container (no Jupyter/matplotlib needed).
 RUN apt-get update \
   && apt-get install -y --no-install-recommends python3 python3-pip python3-venv \
   && rm -rf /var/lib/apt/lists/* \
@@ -8,11 +8,10 @@ RUN apt-get update \
 
 WORKDIR /app/backend
 
-# Install Node dependencies first for better layer caching
 COPY backend/package*.json ./
 RUN npm ci --omit=dev
 
-# Preserve relative layout so backend/src/config/env.js locates python-analytics cleanly
+# Keep same relative path to python-analytics/calculations as local dev
 COPY backend/src ./src
 COPY python-analytics/calculations /app/python-analytics/calculations
 

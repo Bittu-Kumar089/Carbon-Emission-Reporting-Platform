@@ -142,7 +142,7 @@ async function createRecord(req, res) {
   try {
     await conn.beginTransaction();
 
-    // Historical accuracy: always select factor valid on activity_date
+    // Pick the factor valid on activity_date, not just the latest active row
     const factor = await findHistoricalFactor(
       conn,
       scope,
@@ -158,7 +158,6 @@ async function createRecord(req, res) {
       });
     }
 
-    // Run unit-validated GHG calculation through Python engine
     const calc = await runPythonEngine({
       action: "calculate",
       quantity: qty,
@@ -234,7 +233,7 @@ async function createRecord(req, res) {
     );
 
     res.status(201).json({
-      message: "Emission record created using historically valid emission factor.",
+      message: "Record created.",
       record: createdRows[0],
       calculation: calc,
     });
@@ -312,7 +311,7 @@ async function overrideRecord(req, res) {
 
     const [updatedRows] = await pool.query("SELECT * FROM emission_records WHERE id = ?", [id]);
     res.json({
-      message: "Manual override applied and recorded in audit trail.",
+      message: "Override saved and logged.",
       original_calculated_tco2e: Number(existing.calculated_emission_tco2e),
       previous_effective_tco2e: previousEffective,
       record: updatedRows[0],
@@ -374,7 +373,7 @@ async function revertOverride(req, res) {
     await conn.commit();
     const [updatedRows] = await pool.query("SELECT * FROM emission_records WHERE id = ?", [id]);
     res.json({
-      message: "Manual override reverted; original calculated value restored.",
+      message: "Override reverted.",
       record: updatedRows[0],
     });
   } catch (err) {

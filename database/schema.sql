@@ -1,6 +1,4 @@
--- CarbonTrack AI — MySQL 8.0+ Database Schema
--- Milestone 1: Normalized, versioned schema supporting GHG Protocol Scope 1, 2, 3,
--- historical emission factor validity, manual override auditing, and data provenance.
+-- CarbonTrack AI schema (MySQL 8.0+)
 
 CREATE DATABASE IF NOT EXISTS carbontrack
   CHARACTER SET utf8mb4
@@ -8,9 +6,7 @@ CREATE DATABASE IF NOT EXISTS carbontrack
 
 USE carbontrack;
 
--- ---------------------------------------------------------------------------
--- 1. Facilities (plant / location dimension)
--- ---------------------------------------------------------------------------
+-- Facilities (plant/site lookup)
 CREATE TABLE IF NOT EXISTS facilities (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(120) NOT NULL,
@@ -24,9 +20,7 @@ CREATE TABLE IF NOT EXISTS facilities (
   UNIQUE KEY uq_facilities_code (code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------------------------------------------------------------------
--- 2. Versioned Emission Factors (with historical validity windows)
--- ---------------------------------------------------------------------------
+-- Versioned emission factors with validity date ranges
 CREATE TABLE IF NOT EXISTS emission_factors (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   scope ENUM('Scope 1', 'Scope 2', 'Scope 3') NOT NULL,
@@ -51,9 +45,7 @@ CREATE TABLE IF NOT EXISTS emission_factors (
   INDEX idx_ef_lookup (scope, activity_name, activity_unit, valid_from, valid_to)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------------------------------------------------------------------
--- 3. Business Metrics (denominator for Emission Intensity KPIs)
--- ---------------------------------------------------------------------------
+-- Business metrics used as emission intensity denominators
 CREATE TABLE IF NOT EXISTS business_metrics (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   facility_id INT UNSIGNED DEFAULT NULL,
@@ -72,9 +64,7 @@ CREATE TABLE IF NOT EXISTS business_metrics (
   INDEX idx_bm_period (reporting_year, metric_name, metric_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------------------------------------------------------------------
--- 4. Emission Records (Scope 1, 2, 3 activity & calculated emissions)
--- ---------------------------------------------------------------------------
+-- Emission records (Scope 1, 2, and 3)
 CREATE TABLE IF NOT EXISTS emission_records (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   facility_id INT UNSIGNED DEFAULT NULL,
@@ -131,9 +121,7 @@ CREATE TABLE IF NOT EXISTS emission_records (
   INDEX idx_er_activity (activity_name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------------------------------------------------------------------
--- 5. Audit Logs (append-only trail for manual overrides & changes)
--- ---------------------------------------------------------------------------
+-- Append-only audit trail for manual overrides and record changes
 CREATE TABLE IF NOT EXISTS audit_logs (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   emission_record_id INT UNSIGNED DEFAULT NULL,
@@ -153,9 +141,7 @@ CREATE TABLE IF NOT EXISTS audit_logs (
   INDEX idx_al_action (action_type, changed_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------------------------------------------------------------------
--- 6. Data Quality Issues (persisted from Phase 1 audit)
--- ---------------------------------------------------------------------------
+-- Data quality issues flagged during workbook EDA
 CREATE TABLE IF NOT EXISTS data_quality_issues (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   sheet_name VARCHAR(40) NOT NULL,
@@ -170,9 +156,7 @@ CREATE TABLE IF NOT EXISTS data_quality_issues (
   INDEX idx_dqi_sheet (sheet_name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------------------------------------------------------------------
--- Reporting Views (never mix unverified unit mismatches silently)
--- ---------------------------------------------------------------------------
+-- Reporting views
 CREATE OR REPLACE VIEW v_yoy_emissions_by_scope AS
 SELECT
   reporting_year,

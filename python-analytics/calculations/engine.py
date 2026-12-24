@@ -1,15 +1,6 @@
-"""CarbonTrack AI — Python Emission Calculation & Analytics Engine.
+"""Emission calculation and analytics logic (Pandas + NumPy).
 
-Uses Pandas and NumPy for:
-  1. Unit-validated GHG calculations: Activity Data x Emission Factor = GHG Emissions
-  2. Date-bounded historical emission factor lookup
-  3. Year-over-Year (YoY) comparison by scope
-  4. Emission intensity (kgCO2e / production unit or employee)
-  5. Emission hotspot breakdown by source
-  6. 12-month trend aggregation
-  7. Historical accuracy variance audit (factor valid on activity_date vs latest factor)
-
-Can be imported directly in Python or invoked via stdin/stdout JSON CLI by Node.js.
+Used both directly in Python and over stdin/stdout JSON by the Node.js API.
 """
 
 from __future__ import annotations
@@ -22,8 +13,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-# Conversion multiplier to express activity_quantity in the factor denominator unit
-# Key: (activity_unit_lower, ef_denominator_lower)
+# Multipliers converting (activity_unit, factor_denominator) into the factor's basis
 ACTIVITY_UNIT_CONVERSIONS: dict[tuple[str, str], float] = {
     ("tonnes", "t"): 1.0,
     ("t", "t"): 1.0,
@@ -56,7 +46,7 @@ ACTIVITY_UNIT_CONVERSIONS: dict[tuple[str, str], float] = {
     ("inr", "inr"): 1.0,
 }
 
-# Numerator multiplier to convert factor result into kgCO2e
+# Convert factor numerator to kgCO2e before normalizing to tCO2e
 NUMERATOR_TO_KGCO2E: dict[str, float] = {
     "kgco2e": 1.0,
     "kgco2": 1.0,

@@ -51,7 +51,7 @@ export default function DashboardPage({ refreshKey }) {
         <div>
           <h2>GHG Emissions Dashboard</h2>
           <p className="muted">
-            Scope 1 &amp; Scope 2 operational reporting powered by MySQL and Python Pandas/NumPy analytics.
+            Scope 1 &amp; 2 operational emissions summary.
           </p>
         </div>
         <div className="filter-group">
@@ -126,7 +126,7 @@ export default function DashboardPage({ refreshKey }) {
                 maximumFractionDigits: 2,
               })}
               unit="tCO2e"
-              subtitle={`${data.accuracy?.records_where_latest_differs || 0} past rows protected from latest-factor bias`}
+              subtitle={`${data.accuracy?.records_where_latest_differs || 0} rows matched to past factors`}
               tone="good"
             />
           </div>

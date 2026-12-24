@@ -76,7 +76,7 @@ export default function RecordsPage({ refreshKey, onDataChanged }) {
         <div>
           <h2>Emission Records &amp; Manual Overrides</h2>
           <p className="muted">
-            Original calculated emissions are preserved untouched. Manual overrides are logged with full justification.
+            Calculated values stay intact; overrides are recorded in the audit log.
           </p>
         </div>
         <div className="filter-group">

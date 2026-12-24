@@ -41,9 +41,9 @@ export default function GovernancePage({ refreshKey }) {
     <div className="page">
       <div className="toolbar">
         <div>
-          <h2>Audit Trail, Historical Accuracy &amp; Data Quality</h2>
+          <h2>Audit Log, Factor Accuracy &amp; Data Quality</h2>
           <p className="muted">
-            Full governance transparency across manual overrides, expired emission factors, and Phase 1 workbook issues.
+            Review override history, historical vs latest factor comparisons, and workbook issues.
           </p>
         </div>
       </div>
