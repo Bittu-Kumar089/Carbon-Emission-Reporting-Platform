@@ -1,0 +1,305 @@
+{
+  "info": {
+    "name": "CarbonTrack AI — GHG Emissions Reporting API",
+    "description": "Postman collection verifying record creation, historical emission factors, invalid input handling, manual overrides, audit logs, business metrics, and Python-powered analytics endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "recordId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('DB & Python ready', () => {",
+              "  pm.expect(json.database).to.eql('connected');",
+              "  pm.expect(json.python_engine).to.eql('ready');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Factors — Historical Lookup (2023 Expired)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/factors/lookup?scope=Scope%202&activity_name=Grid%20Electricity&activity_unit=kWh&activity_date=2023-06-15"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const f = pm.response.json().factor;",
+              "pm.test('Returns expired 2023 v2 factor (0.79)', () => {",
+              "  pm.expect(f.factor_version).to.eql(2);",
+              "  pm.expect(f.co2e_factor).to.eql(0.79);",
+              "  pm.expect(f.valid_to).to.eql('2023-12-31');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Factors — Historical Lookup (2024 Active)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/factors/lookup?scope=Scope%202&activity_name=Grid%20Electricity&activity_unit=kWh&activity_date=2024-06-15"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const f = pm.response.json().factor;",
+              "pm.test('Returns active 2024 v3 factor (0.716)', () => {",
+              "  pm.expect(f.factor_version).to.eql(3);",
+              "  pm.expect(f.co2e_factor).to.eql(0.716);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Create Scope 1 Record (2023 Historical Factor)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/records",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"scope\": \"Scope 1\",\n  \"section_or_category\": \"Pellet Plant\",\n  \"activity_name\": \"Diesel\",\n  \"activity_date\": \"2023-06-15\",\n  \"activity_quantity\": 10,\n  \"activity_unit\": \"KL\",\n  \"notes\": \"Postman historical accuracy test\",\n  \"created_by\": \"postman_qa\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "const rec = pm.response.json().record;",
+              "pm.collectionVariables.set('recordId', rec.id);",
+              "pm.test('Uses expired v1 factor 2.68 -> 26.8 tCO2e', () => {",
+              "  pm.expect(rec.factor_value_used).to.eql(2.68);",
+              "  pm.expect(rec.calculated_emission_tco2e).to.eql(26.8);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Create Scope 2 Record (kWh Unit Check)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/records",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"scope\": \"Scope 2\",\n  \"section_or_category\": \"EAF\",\n  \"activity_name\": \"Grid Electricity\",\n  \"activity_date\": \"2024-06-15\",\n  \"activity_quantity\": 100000,\n  \"activity_unit\": \"kWh\",\n  \"notes\": \"Postman Scope 2 unit check\",\n  \"created_by\": \"postman_qa\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "const rec = pm.response.json().record;",
+              "pm.test('100,000 kWh * 0.716 kgCO2e/kWh = 71.6 tCO2e (no 1000x bug)', () => {",
+              "  pm.expect(rec.calculated_emission_tco2e).to.eql(71.6);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Invalid Input — Negative Quantity (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/records",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"scope\": \"Scope 1\",\n  \"section_or_category\": \"Pellet Plant\",\n  \"activity_name\": \"Diesel\",\n  \"activity_date\": \"2024-06-15\",\n  \"activity_quantity\": -15,\n  \"activity_unit\": \"KL\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('Status 400', () => pm.response.to.have.status(400));"] }
+        }
+      ]
+    },
+    {
+      "name": "7. Manual Override (Preserves Original)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/records/{{recordId}}/override",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"override_emission_tco2e\": 30.25,\n  \"reason\": \"Postman flowmeter reconciliation\",\n  \"changed_by\": \"postman_qa\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Original preserved and effective updated', () => {",
+              "  pm.expect(data.original_calculated_tco2e).to.eql(26.8);",
+              "  pm.expect(data.record.effective_emission_tco2e).to.eql(30.25);",
+              "  pm.expect(data.record.is_overridden).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Revert Override",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/records/{{recordId}}/override",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"Restore after Postman verification\",\n  \"changed_by\": \"postman_qa\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Restored to 26.8', () => pm.expect(pm.response.json().record.effective_emission_tco2e).to.eql(26.8));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Audit Logs",
+      "request": { "method": "GET", "url": "{{baseUrl}}/audit-logs?limit=25" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has audit log entries', () => pm.expect(pm.response.json().logs.length).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Analytics — YoY Emissions",
+      "request": { "method": "GET", "url": "{{baseUrl}}/analytics/yoy?current_year=2024&previous_year=2023" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns stacked_chart_data for 2 years', () => pm.expect(pm.response.json().stacked_chart_data.length).to.eql(2));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Analytics — Emission Intensity",
+      "request": { "method": "GET", "url": "{{baseUrl}}/analytics/intensity?year=2024&metric_name=Tons%20of%20Steel%20Produced" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns numeric intensity', () => pm.expect(pm.response.json().kgco2e_per_unit).to.be.a('number'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12. Analytics — Emission Hotspots",
+      "request": { "method": "GET", "url": "{{baseUrl}}/analytics/hotspots?year=2024&scope=All" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns hotspot list', () => pm.expect(pm.response.json().hotspots.length).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13. Analytics — Monthly Trend",
+      "request": { "method": "GET", "url": "{{baseUrl}}/analytics/monthly?year=2024" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns 12 monthly buckets', () => pm.expect(pm.response.json().monthly.length).to.eql(12));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14. Analytics — Historical Accuracy",
+      "request": { "method": "GET", "url": "{{baseUrl}}/analytics/historical-accuracy" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Avoided error > 0', () => pm.expect(pm.response.json().total_avoided_abs_error_tco2e).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15. Data Quality Issues (Phase 1 Audit)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/quality-issues" },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "pm.test('Persisted 136 Phase 1 issues', () => pm.expect(pm.response.json().count).to.eql(136));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

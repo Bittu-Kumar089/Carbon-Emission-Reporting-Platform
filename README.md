@@ -2,7 +2,7 @@
 
 A Greenhouse Gas (GHG) emissions reporting and analytics platform built around the GHG Protocol (Scope 1, Scope 2, and Scope 3) to track activity data, apply historically valid emission factors, audit manual overrides, and visualize emission intensity, hotspots, and Year-over-Year trends.
 
-> **Status:** Phase 6 complete (full-stack integration verified live across React, Express, Python, and MySQL 8.0). Building phase by phase.
+> **Status:** Phase 7 complete (14/14 API integration tests, 8/8 Python tests, and Postman collection verified). Building phase by phase.
 
 ## Technology Stack
 
@@ -70,7 +70,7 @@ Full audit log: `data/processed/data_quality_issues.csv` (**136** flagged issues
 - [x] Phase 4 — Node.js / Express.js backend APIs
 - [x] Phase 5 — React.js + Recharts frontend dashboard
 - [x] Phase 6 — End-to-end integration
-- [ ] Phase 7 — Postman testing & calculation verification
+- [x] Phase 7 — Postman testing & calculation verification
 - [ ] Phase 8 — Docker & Docker Compose setup
 - [ ] Phase 9 — Deployment (Vercel frontend + hosted Node backend + hosted MySQL)
 - [ ] Phase 10 — Final documentation & assignment checklist verification
