@@ -8,7 +8,7 @@ const backendEnv = path.resolve(__dirname, "../../.env");
 if (fs.existsSync(rootEnv)) dotenv.config({ path: rootEnv });
 if (fs.existsSync(backendEnv)) dotenv.config({ path: backendEnv, override: true });
 
-// Default to project .venv python on Windows when available so local runs work seamlessly
+// Prefer the local .venv python on Windows/Linux if PYTHON_BIN isn't set
 function resolvePythonBin() {
   if (process.env.PYTHON_BIN) return process.env.PYTHON_BIN;
   const winVenv = path.resolve(__dirname, "../../../.venv/Scripts/python.exe");

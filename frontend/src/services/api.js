@@ -37,7 +37,7 @@ export const api = {
   getHistoricalAccuracy: (dataSource = "clean") =>
     request(`/analytics/historical-accuracy?data_source=${encodeURIComponent(dataSource)}`),
 
-  // Records & Overrides
+  // Records
   listRecords: (params = {}) => {
     const cleaned = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== "" && v !== undefined));
     const qs = new URLSearchParams(cleaned).toString();
@@ -58,7 +58,7 @@ export const api = {
   createMetric: (payload) =>
     request("/metrics", { method: "POST", body: JSON.stringify(payload) }),
 
-  // Governance
+  // Audit & quality issues
   listAuditLogs: (limit = 100) => request(`/audit-logs?limit=${limit}`),
   listQualityIssues: (params = {}) => {
     const cleaned = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== "" && v !== "all"));

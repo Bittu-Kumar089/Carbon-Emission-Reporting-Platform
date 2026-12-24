@@ -26,7 +26,7 @@ export default function App() {
           <div className="brand-mark">CT</div>
           <div>
             <div className="brand-title">CarbonTrack AI</div>
-            <div className="brand-sub">GHG Emissions Reporting &amp; Analytics</div>
+            <div className="brand-sub">Emissions Reporting</div>
           </div>
         </div>
         <nav className="nav-tabs" aria-label="Primary navigation">
@@ -53,7 +53,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        CarbonTrack AI · GHG Protocol Scope 1, 2 &amp; 3 Reporting Platform · Data sources explicitly separated
+        CarbonTrack AI · Scope 1, 2 &amp; 3 reporting tool · Company workbook rows and demo baselines are kept separate
       </footer>
     </div>
   );

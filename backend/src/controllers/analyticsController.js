@@ -33,8 +33,8 @@ async function getYoY(req, res) {
     record_count: records.length,
     note:
       dataSources.includes("company_raw")
-        ? "Includes raw company workbook rows; review unit_match_status flags before executive reporting."
-        : "Computed over unit-validated baseline (demo_illustrative) and user entries (user_entry). Pass ?data_source=company_raw or ?data_source=all to inspect raw workbook rows.",
+        ? "Includes raw workbook rows. Check unit_match_status before using totals."
+        : "Uses validated demo baseline and user entries. Pass ?data_source=company_raw or ?data_source=all to include raw workbook rows.",
   });
 }
 
@@ -145,7 +145,7 @@ async function getHistoricalAccuracy(req, res) {
     ...analytics,
     data_source_filter: dataSources,
     explanation:
-      "Compares each record's historically valid emission factor (matched by activity_date) against the error that would occur if the system blindly applied the latest active factor.",
+      "Compares each record's valid factor on activity_date against using the latest active factor.",
   });
 }
 

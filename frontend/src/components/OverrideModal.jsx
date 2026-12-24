@@ -37,7 +37,7 @@ export default function OverrideModal({ record, onClose, onSubmit, submitting })
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="override-title">
       <div className="modal-card">
         <div className="modal-header">
-          <h3 id="override-title">Manual Emission Override — Record #{record.id}</h3>
+          <h3 id="override-title">Override Emission Value (#{record.id})</h3>
           <button type="button" className="btn-ghost" onClick={onClose} aria-label="Close">
             ×
           </button>
@@ -48,7 +48,7 @@ export default function OverrideModal({ record, onClose, onSubmit, submitting })
           </div>
           <div>
             Original Calculated: <strong>{Number(record.calculated_emission_tco2e).toLocaleString()} tCO2e</strong>{" "}
-            <span className="muted">(preserved untouched)</span>
+            <span className="muted">(kept as-is)</span>
           </div>
         </div>
         <form onSubmit={handleSubmit} className="form-grid">
@@ -64,7 +64,7 @@ export default function OverrideModal({ record, onClose, onSubmit, submitting })
             />
           </label>
           <label className="field">
-            <span>Changed By (Audit Trail)</span>
+            <span>Changed By</span>
             <input
               type="text"
               value={changedBy}
@@ -88,7 +88,7 @@ export default function OverrideModal({ record, onClose, onSubmit, submitting })
               Cancel
             </button>
             <button type="submit" className="btn-primary" disabled={submitting}>
-              {submitting ? "Saving..." : "Apply Override & Log"}
+              {submitting ? "Saving..." : "Save Override"}
             </button>
           </div>
         </form>

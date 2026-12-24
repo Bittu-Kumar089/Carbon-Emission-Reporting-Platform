@@ -7,7 +7,7 @@ export default function IntensityGauge({ intensity }) {
   const hasValue = value !== null && value !== undefined && Number.isFinite(Number(value));
   const numericVal = hasValue ? Number(value) : 0;
 
-  // Dynamic ceiling so gauge stays legible for both clean baseline (~134) and raw workbook values
+  // Scale ceiling up if raw workbook values exceed the normal baseline range
   const benchmark = numericVal <= 300 ? 250 : Math.ceil((numericVal * 1.35) / 100) * 100;
   const clamped = Math.min(numericVal, benchmark);
   const gaugeData = [
