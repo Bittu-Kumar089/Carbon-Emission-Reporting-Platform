@@ -8,7 +8,7 @@ import {
   Legend,
 } from "recharts";
 
-const COLORS = ["#1F6E58", "#2B5B84", "#C87D20", "#4F6D7A", "#6C8E75", "#7F8C8D", "#94A3B8"];
+const COLORS = ["#4A7C59", "#C26D4A", "#C99A4E", "#5B7B7A", "#8B6F5C", "#7C9A7E", "#B5ACA0"];
 
 export default function HotspotDonut({ hotspots }) {
   if (!hotspots || !hotspots.length) {
@@ -38,7 +38,7 @@ export default function HotspotDonut({ hotspots }) {
               `${Number(val).toLocaleString(undefined, { maximumFractionDigits: 2 })} tCO2e (${props.payload.share_pct}%)`,
               name,
             ]}
-            contentStyle={{ borderRadius: 6, border: "1px solid #CBD5E1", fontSize: 12 }}
+            contentStyle={{ borderRadius: 6, border: "1px solid #D2CABD", fontSize: 12 }}
           />
           <Legend wrapperStyle={{ fontSize: 11.5 }} />
         </PieChart>

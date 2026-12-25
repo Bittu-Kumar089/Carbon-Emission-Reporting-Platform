@@ -17,12 +17,12 @@ export default function IntensityGauge({ intensity }) {
 
   const gaugeColor =
     !hasValue
-      ? "#94A3B8"
+      ? "#B5ACA0"
       : numericVal <= benchmark * 0.6
-        ? "#1F6E58"
+        ? "#4A7C59"
         : numericVal <= benchmark * 0.85
-          ? "#C87D20"
-          : "#B43E32";
+          ? "#C99A4E"
+          : "#9E3B33";
 
   return (
     <div className="gauge-wrap">
@@ -41,7 +41,7 @@ export default function IntensityGauge({ intensity }) {
               stroke="none"
             >
               <Cell fill={gaugeColor} />
-              <Cell fill="#E2E8F0" />
+              <Cell fill="#E8E2D7" />
             </Pie>
           </PieChart>
         </ResponsiveContainer>
