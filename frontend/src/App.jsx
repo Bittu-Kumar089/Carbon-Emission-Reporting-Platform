@@ -51,10 +51,6 @@ export default function App() {
         )}
         {activeTab === "governance" && <GovernancePage refreshKey={refreshKey} />}
       </main>
-
-      <footer className="footer">
-        CarbonTrack AI · Scope 1, 2 &amp; 3 reporting tool · Company workbook rows and demo baselines are kept separate
-      </footer>
     </div>
   );
 }
