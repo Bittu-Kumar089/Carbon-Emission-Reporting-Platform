@@ -132,5 +132,6 @@ See [docs/api-documentation.md](docs/api-documentation.md) for request/response 
 
 - Because the workbook lacks calendar years for Scope 1/2, Scope 1 Q3-Q4, Scope 2 Q4, 2023 baseline rows, and production/headcount figures, those gaps are filled with rows tagged `demo_illustrative`.
 - Raw workbook unit mismatches are flagged and kept intact for review instead of being silently rewritten.
-- Deployment config is ready (`frontend/vercel.json`, `render.yaml`, [docs/deployment-guide.md](docs/deployment-guide.md)), with no live URLs listed yet until deployed under cloud accounts.
+- **Frontend (live on Vercel):** https://carbon-emission-reporting-platform.vercel.app *(UI is live; live API data requires connecting hosted MySQL 8.0 + the Docker backend below and setting `VITE_API_BASE_URL` in Vercel.)*
+- **Backend + MySQL deployment config:** ready via `render.yaml`, `backend/Dockerfile`, and [docs/deployment-guide.md](docs/deployment-guide.md).
 - No login/RBAC layer is included in this prototype; analyst names are submitted in requests for audit logging.
