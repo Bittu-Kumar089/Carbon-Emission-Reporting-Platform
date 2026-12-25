@@ -14,6 +14,7 @@ RUN npm ci --omit=dev
 # Keep same relative path to python-analytics/calculations as local dev
 COPY backend/src ./src
 COPY python-analytics/calculations /app/python-analytics/calculations
+COPY database /app/database
 
 ENV NODE_ENV=production
 ENV PORT=5000
